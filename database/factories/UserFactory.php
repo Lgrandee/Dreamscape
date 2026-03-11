@@ -26,14 +26,28 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
+            'username' => $this->generateValidUsername(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
+            'avatar' => null,
+            'role' => 'Speler',
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
         ];
+    }
+
+    /**
+     * Generate a valid username that matches our regex pattern.
+     */
+    private function generateValidUsername(): string
+    {
+        $adjectives = ['swift', 'brave', 'quick', 'bold', 'wise', 'keen', 'strong', 'graceful'];
+        $nouns = ['fox', 'wolf', 'eagle', 'tiger', 'bear', 'lion', 'hawk', 'dragon'];
+
+        return strtolower(fake()->randomElement($adjectives) . fake()->randomElement($nouns) . fake()->numberBetween(100, 999));
     }
 
     /**

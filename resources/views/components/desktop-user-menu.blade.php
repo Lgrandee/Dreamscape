@@ -15,9 +15,26 @@
             <div class="grid flex-1 text-start text-sm leading-tight">
                 <flux:heading class="truncate">{{ auth()->user()->name }}</flux:heading>
                 <flux:text class="truncate">{{ auth()->user()->email }}</flux:text>
+                @if(auth()->user()->isAdmin())
+                    <span class="inline-flex items-center mt-1 px-2 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-200 w-fit">
+                        {{ __('Administrator') }}
+                    </span>
+                @else
+                    <span class="inline-flex items-center mt-1 px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 w-fit">
+                        {{ __('Player') }}
+                    </span>
+                @endif
             </div>
         </div>
         <flux:menu.separator />
+        @if(auth()->user()->isAdmin())
+            <flux:menu.radio.group>
+                <flux:menu.item :href="route('admin.dashboard')" icon="shield-check" wire:navigate>
+                    {{ __('Admin Panel') }}
+                </flux:menu.item>
+            </flux:menu.radio.group>
+            <flux:menu.separator />
+        @endif
         <flux:menu.radio.group>
             <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
                 {{ __('Settings') }}

@@ -19,5 +19,11 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Create admin account
+        $this->call(AdminSeeder::class);
+
+        // Seed items into the database
+        $this->call(ItemSeeder::class);
     }
 }
